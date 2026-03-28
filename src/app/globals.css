@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Adelle Sans Light';
+  src: url('/fonts/adelle-sans-light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Adelle Sans Book';
+  src: url('/fonts/adelle-sans-book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --grid-columns: 56;
+  --font-sans: "Adelle Sans Light", ui-sans-serif, system-ui;
+  --font-logo: "Adelle Sans Book", ui-sans-serif, system-ui;
+  --selection: #EEC216;
+}
+
+::selection {
+  background-color: var(--selection);
+  color: #000;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-inter: var(--font-sans);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-transform: lowercase;
+  letter-spacing: 0.05px;
+  line-height: 1.32em;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-scroll {
+  overflow: hidden !important;
+  height: 100vh !important;
+  width: 100vw !important;
+}
+
+html, body {
+  scrollbar-width: thin;
+  scrollbar-color: #eee transparent;
+}
+
+.fala-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  grid-auto-rows: 20px;
+  gap: 0;
+  width: 100%;
+  margin-top: 60px;
+}
+
+.fala-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 0.3s ease;
+}
+
+.fala-cell img {
+  width: 100%;
+  height: auto;
+}
+
+.fala-cell:hover {
+  opacity: 0.7;
+}
+
+.fala-label {
+  font-size: 14px;
+  line-height: 1;
+}
